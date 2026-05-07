@@ -1,0 +1,14 @@
+# Application defaults — overridden by GUI settings at runtime.
+
+input_folder: "data/input"
+output_folder: "data/output"
+
+llm:
+  provider: openai        # openai | anthropic | google | custom
+  model: gpt-4o-mini
+  timeout_seconds: 30
+  max_retries: 3
+
+extraction:
+  max_tokens_per_page: 4000   # truncate long pages before sending to LLM
+  cache_results: true          # skip re-processing already-extracted files

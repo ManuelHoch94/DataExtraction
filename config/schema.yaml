@@ -1,0 +1,29 @@
+# Extraction field definitions — edit to match your documents.
+# Each field will become a column in the results table.
+# Missing fields are recorded as "Not Found".
+
+fields:
+  - name: invoice_number
+    description: "Unique invoice or document reference number"
+    required: true
+    examples: ["INV-1234", "2024-00456"]
+
+  - name: invoice_date
+    description: "Date the invoice was issued (any format)"
+    required: true
+
+  - name: vendor_name
+    description: "Name of the company or person issuing the document"
+    required: true
+
+  - name: total_amount
+    description: "Total amount due including taxes"
+    required: false
+
+  - name: currency
+    description: "Currency code or symbol (e.g. EUR, USD, $)"
+    required: false
+
+  - name: payment_due_date
+    description: "Date by which payment must be made"
+    required: false
