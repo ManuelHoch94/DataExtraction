@@ -11,14 +11,14 @@ def main() -> None:
     load_dotenv()
 
     # Qt must be imported after dotenv so QT_QPA_PLATFORM is set in time for CI
-    from PyQt5.QtWidgets import QApplication  # noqa: PLC0415
+    from PyQt5.QtWidgets import QApplication
 
     app = QApplication(sys.argv)
     app.setApplicationName("DataExtraction")
     app.setApplicationVersion("0.1.0")
 
     # GUI modules are imported lazily so the app fails fast on missing Qt
-    from src.gui.main_window import MainWindow  # noqa: PLC0415
+    from src.gui.main_window import MainWindow
 
     window = MainWindow()
     window.show()
