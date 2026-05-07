@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  build:
+    name: Build release artifact
+    runs-on: windows-latest  # target platform is Windows
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pyinstaller
+
+      - name: Build executable
+        run: pyinstaller --onefile --windowed --name DataExtraction main.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DataExtraction-${{ github.ref_name }}-windows
+          path: dist/DataExtraction.exe
+
+  github-release:
+    name: Create GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: DataExtraction-${{ github.ref_name }}-windows
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: DataExtraction.exe
+          generate_release_notes: true

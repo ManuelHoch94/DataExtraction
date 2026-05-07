@@ -216,3 +216,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SonarQube / SonarCloud
+.sonar/
+.scannerwork/
+
+# Coverage
+coverage.xml
+.coverage
+
+# PyInstaller builds
+dist/
+build/
+
+# Project data — never commit PDFs or extracted results
+data/input/
+data/output/
+
+# Local env overrides
+.env.local
